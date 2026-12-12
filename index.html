@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Meu Portfólio | Full Stack & Segurança</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header */
+        header {
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255,255,255,0.9);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #2563eb;
+            color: #2563eb;
+        }
+
+        .btn-outline:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        #home {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #e8f0ff 0%, #f8fafc 78%);
+        }
+
+        #home::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+            background-size: 52px 52px;
+            mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
+            animation: hero-grid 22s linear infinite;
+            pointer-events: none;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .hero-bg span {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(36px);
+            opacity: 0.7;
+            animation: hero-float 16s ease-in-out infinite;
+        }
+
+        .hero-bg span:nth-child(1) {
+            width: 380px;
+            height: 380px;
+            background: #93c5fd;
+            top: -120px;
+            left: -80px;
+        }
+
+        .hero-bg span:nth-child(2) {
+            width: 320px;
+            height: 320px;
+            background: #c4b5fd;
+            top: -40px;
+            right: -70px;
+            animation-delay: -6s;
+        }
+
+        .hero-bg span:nth-child(3) {
+            width: 240px;
+            height: 240px;
+            background: #bfdbfe;
+            bottom: -80px;
+            left: 36%;
+            animation-delay: -11s;
+        }
+
+        @keyframes hero-float {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(28px, -22px, 0) scale(1.08); }
+        }
+
+        @keyframes hero-grid {
+            to { background-position: 52px 52px; }
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f172a, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #334155;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        /* serviços */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        /* projetos */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-img {
+            background-color: #e2e8f0;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 3rem;
+        }
+
+        .project-shot {
+            display: block;
+            width: 100%;
+            height: 100%;
+            line-height: 0;
+        }
+
+        .project-shot img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 14px;
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .project-link:hover {
+            color: #1d4ed8;
+        }
+
+        .project-info {
+            padding: 24px;
+        }
+
+        .project-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #1e40af;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* sobre */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .about-text p {
+            margin-bottom: 16px;
+            color: #334155;
+        }
+
+        .about-highlight {
+            font-weight: 700;
+            color: #0f172a;
+            background: #eef2ff;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+            margin-top: 12px;
+        }
+
+        /* contato e whatsapp */
+        .contact-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        .whatsapp-card,
+        .instagram-card,
+        .github-card {
+            color: white;
+            text-align: center;
+            padding: 28px 24px;
+            border-radius: 32px;
+            flex: 1 1 240px;
+            max-width: 360px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .whatsapp-card {
+            background: #25D366;
+        }
+
+        .instagram-card {
+            background: linear-gradient(135deg, #f9ce34 0%, #ee2a7b 55%, #6228d7 100%);
+        }
+
+        .github-card {
+            background: #24292f;
+        }
+
+        .whatsapp-card i,
+        .instagram-card i,
+        .github-card i {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .whatsapp-card a,
+        .instagram-card a,
+        .github-card a {
+            display: inline-block;
+            background: white;
+            color: #075e54;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: auto;
+        }
+
+        .instagram-card a {
+            color: #833ab4;
+        }
+
+        .github-card a {
+            color: #24292f;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 32px 0;
+            margin-top: 40px;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px 22px;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.2s;
+        }
+
+        .footer-nav a:hover {
+            color: white;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #home::before,
+            .hero-bg span {
+                animation: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .nav-links {
+                gap: 16px;
+            }
+            .about-content {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">FullStack & Security</div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="home">
+        <div class="hero-bg" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="container hero">
+            <h1>Desenvolvedor Web App</h1>
+            <p>Crio sistemas completos, protejo dados e faço manutenção contínua. Soluções do back-end ao front-end com segurança de ponta a ponta.</p>
+            <a href="https://wa.me/5535998432218?text=Olá! Vi seu portfólio e quero contratar seus serviços." class="btn" target="_blank">Falar no WhatsApp →</a>
+        </div>
+    </section>
+
+    <!-- Serviços (personalizados) -->
+    <section id="servicos" style="background-color: #f1f5f9;">
+        <div class="container">
+            <h2 class="section-title">O que eu faço</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tools"></i></div>
+                    <h3>Manutenção de Sites</h3>
+                    <p>Atualizações, correções, backups e otimização contínua. Seu site sempre no ar e seguro.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-database"></i></div>
+                    <h3>Integração com Banco de Dados</h3>
+                    <p>MySQL, PostgreSQL, MongoDB. Conexões seguras e consultas otimizadas para sistemas dinâmicos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3>Desenvolvedor Full Stack</h3>
+                    <p>Front-end (React, HTML/CSS, JS) + Back-end (Node, Python, PHP). Sistemas completos do zero.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Proteção em Segurança Cibernética</h3>
+                    <p>Prevenção contra invasões, SQL injection, XSS, criptografia de dados e hardening de servidores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfólio (exemplos que você pode editar) -->
+    <section id="projetos">
+        <div class="container">
+            <h2 class="section-title">Meus trabalhos recentes</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <a class="project-shot" href="https://webjogos.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Acessar o Web Jogos">
+                            <img src="img/webjogos.png" alt="Tela do Web Jogos, com o título Jogos clássicos no navegador.">
+                        </a>
+                    </div>
+                    <div class="project-info">
+                        <h3>Web Jogos</h3>
+                        <p>25 jogos clássicos para abrir no navegador, no computador ou no celular, sem instalar nada.</p>
+                        <div>
+                            <span class="tech-badge">HTML</span>
+                            <span class="tech-badge">JavaScript</span>
+                        </div>
+                        <a class="project-link" href="https://webjogos.vercel.app" target="_blank" rel="noopener noreferrer">Acessar →</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <a class="project-shot" href="https://jurispex.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Acessar o Jurispex">
+                            <img src="img/jurispex.png" alt="Tela de entrada do Jurispex, sistema de gestão jurídica.">
+                        </a>
+                    </div>
+                    <div class="project-info">
+                        <h3>Jurispex</h3>
+                        <p>Gestão jurídica do escritório: processos, prazos, agenda e apoio para minutas.</p>
+                        <div>
+                            <span class="tech-badge">Web App</span>
+                            <span class="tech-badge">Gestão</span>
+                        </div>
+                        <a class="project-link" href="https://jurispex.vercel.app" target="_blank" rel="noopener noreferrer">Acessar →</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <a class="project-shot" href="https://thedevlib.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Acessar o DevLib">
+                            <img src="img/devlib.png" alt="Tela do DevLib, catálogo com 99 projetos e os destaques de ferramentas.">
+                        </a>
+                    </div>
+                    <div class="project-info">
+                        <h3>DevLib</h3>
+                        <p>Catálogo com 99 ferramentas no navegador: PDF, QR code, senhas, agenda e outros utilitários.</p>
+                        <div>
+                            <span class="tech-badge">HTML</span>
+                            <span class="tech-badge">JavaScript</span>
+                        </div>
+                        <a class="project-link" href="https://thedevlib.vercel.app" target="_blank" rel="noopener noreferrer">Acessar →</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <a class="project-shot" href="https://cgalileu.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Acessar o CGalileu">
+                            <img src="img/cgalileu.png" alt="Tela inicial do Colégio Galileu, com horários, provas e atividades.">
+                        </a>
+                    </div>
+                    <div class="project-info">
+                        <h3>CGalileu</h3>
+                        <p>Espaço do Colégio Galileu com horários, provas, atividades, apostila e avisos.</p>
+                        <div>
+                            <span class="tech-badge">HTML</span>
+                            <span class="tech-badge">JavaScript</span>
+                        </div>
+                        <a class="project-link" href="https://cgalileu.vercel.app" target="_blank" rel="noopener noreferrer">Acessar →</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>Auditoria de Segurança</h3>
+                        <p>Análise completa de vulnerabilidades em site corporativo, correção de falhas e implementação de WAF.</p>
+                        <div>
+                            <span class="tech-badge">Pentest</span>
+                            <span class="tech-badge">OWASP</span>
+                            <span class="tech-badge">Cloudflare</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre mim -->
+    <section id="sobre" style="background-color: #f8fafc;">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 style="font-size: 1.8rem; margin-bottom: 16px;">Prazer, sou <span style="color:#2563eb;">Gabriel Fonseca</span></h2>
+                    <p>Com 15 anos, já domino desenvolvimento full stack e segurança cibernética na prática. Entendo que um site não é só aparência: precisa ser rápido, funcional e blindado contra ameaças.</p>
+                    <p>Ofereço desde manutenção preventiva até integrações complexas com banco de dados. Cada projeto que entrego é revisado com técnicas de proteção (SQL injection, XSS, validação de entrada e criptografia).</p>
+                    <div class="about-highlight">
+                        <i class="fas fa-check-circle"></i> Full Stack + Segurança | Manutenção mensal disponível
+                    </div>
+                </div>
+                <div style="flex:1; text-align: center;">
+                    <i class="fas fa-user-secret" style="font-size: 7rem; color:#cbd5e1;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato + WhatsApp direto -->
+    <section id="contato">
+        <div class="container">
+            <h2 class="section-title">Vamos conversar?</h2>
+            <div class="contact-area">
+                <div class="whatsapp-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Atendimento rápido</h3>
+                    <p>Clique no botão e fale diretamente comigo pelo WhatsApp.</p>
+                    <a href="https://wa.me/5535998432218?text=Olá! Vi seu portfólio e quero saber mais sobre seus serviços." target="_blank" rel="noopener noreferrer">Enviar mensagem →</a>
+                </div>
+                <div class="instagram-card">
+                    <i class="fab fa-instagram"></i>
+                    <h3>Instagram</h3>
+                    <p>@gabriel.7fonseca</p>
+                    <a href="https://www.instagram.com/gabriel.7fonseca/" target="_blank" rel="noopener noreferrer">Abrir perfil →</a>
+                </div>
+                <div class="github-card">
+                    <i class="fab fa-github"></i>
+                    <h3>GitHub</h3>
+                    <p>gitgbrrl</p>
+                    <a href="https://github.com/gitgbrrl" target="_blank" rel="noopener noreferrer">Ver repositórios →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <nav class="footer-nav" aria-label="Seções">
+            <a href="#home">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#contato">Contato</a>
+        </nav>
+        <p>© 2026 Gabriel Fonseca – Full Stack & Segurança Cibernética</p>
+        <p style="font-size:0.8rem; margin-top:12px;">WhatsApp: 35 99843-2218</p>
+    </div>
+</footer>
+
+</body>
+</html>
