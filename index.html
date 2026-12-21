@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Meu Portfólio | Full Stack & Segurança</title>
+    <link rel="icon" type="image/png" sizes="256x256" href="img/favicon.png">
+    <link rel="apple-touch-icon" href="img/favicon.png">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
@@ -49,8 +51,20 @@
         }
 
         .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-weight: 800;
             font-size: 1.5rem;
+        }
+
+        .logo img {
+            height: 34px;
+            width: auto;
+            display: block;
+        }
+
+        .logo span {
             background: linear-gradient(135deg, #2563eb, #7c3aed);
             -webkit-background-clip: text;
             background-clip: text;
@@ -462,7 +476,7 @@
 <header>
     <div class="container">
         <nav>
-            <div class="logo">Fonseca Web App</div>
+            <div class="logo"><img src="img/logo.png" alt="" width="45" height="34"><span>Fonseca Web App</span></div>
             <ul class="nav-links">
                 <li><a href="#home">Início</a></li>
                 <li><a href="#servicos">Serviços</a></li>
@@ -652,7 +666,7 @@
                 </div>
                 <div class="project-card">
                     <div class="project-img">
-                        <a class="project-shot" href="https://github.com/gitgbrrl/noesis" target="_blank" rel="noopener noreferrer" aria-label="Ver o Noesis no GitHub">
+                        <a class="project-shot" href="https://noesiswiki.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Acessar o Noesis">
                             <img src="img/noesis.png" alt="Tela do Noesis, mapa da história das ideias.">
                         </a>
                     </div>
@@ -663,7 +677,7 @@
                             <span class="tech-badge">Next.js</span>
                             <span class="tech-badge">Conhecimento</span>
                         </div>
-                        <a class="project-link" href="https://github.com/gitgbrrl/noesis" target="_blank" rel="noopener noreferrer">Acessar →</a>
+                        <a class="project-link" href="https://noesiswiki.vercel.app" target="_blank" rel="noopener noreferrer">Acessar →</a>
                     </div>
                 </div>
                 <div class="project-card">
